@@ -948,14 +948,19 @@ void DownstreamKeyer::add_scene(QString scene_name, obs_source_t *s, int insertB
 	}
 	scenesList->insertItem(insertBeforeRow, item);
 
-	std::string enable_hotkey = obs_module_text("EnableDSK");
-	enable_hotkey += " ";
-	enable_hotkey += QT_TO_UTF8(objectName());
-	std::string disable_hotkey = obs_module_text("DisableDSK");
-	disable_hotkey += " ";
-	disable_hotkey += QT_TO_UTF8(objectName());
-	uint64_t h = obs_hotkey_pair_register_source(s, enable_hotkey.c_str(), enable_hotkey.c_str(), disable_hotkey.c_str(),
-						     disable_hotkey.c_str(), enable_DSK_hotkey, disable_DSK_hotkey, this, this);
+	std::string enable_hotkey_name = "enable_dsk_";
+	enable_hotkey_name += objectName().toStdString();
+	std::string enable_hotkey_description = obs_module_text("EnableDSK");
+	enable_hotkey_description += " ";
+	enable_hotkey_description += objectName().toStdString();
+	std::string disable_hotkey_name = "disable_dsk_";
+	disable_hotkey_name += objectName().toStdString();
+	std::string disable_hotkey_description = obs_module_text("DisableDSK");
+	disable_hotkey_description += " ";
+	disable_hotkey_description += objectName().toStdString();
+	uint64_t h = obs_hotkey_pair_register_source(s, enable_hotkey_name.c_str(), enable_hotkey_description.c_str(),
+						     disable_hotkey_name.c_str(), disable_hotkey_description.c_str(),
+						     enable_DSK_hotkey, disable_DSK_hotkey, this, this);
 
 	if (h != OBS_INVALID_HOTKEY_PAIR_ID) {
 		item->setData(Qt::UserRole, static_cast<uint>(h));
