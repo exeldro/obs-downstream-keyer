@@ -131,21 +131,28 @@ DownstreamKeyer::DownstreamKeyer(int channel, QString name, obs_view_t *v, obs_c
 	signal_handler_connect(sh, "source_remove", source_remove, this);
 
 	setLayout(layout);
-	QString disableDskHotkeyName = QT_UTF8(obs_module_text("DisableDSK"));
-	disableDskHotkeyName += " ";
-	disableDskHotkeyName += name;
+	std::string disableDskHotkeyName = "disable_dsk_";
+	disableDskHotkeyName += name.toStdString();
+	std::string disableDskHotkeyDescription = obs_module_text("DisableDSK");
+	disableDskHotkeyDescription += " ";
+	disableDskHotkeyDescription += name.toStdString();
 
 	null_hotkey_id =
-		obs_hotkey_register_frontend(QT_TO_UTF8(disableDskHotkeyName), QT_TO_UTF8(disableDskHotkeyName), null_hotkey, this);
-	QString enableTieHotkeyName = QT_UTF8(obs_module_text("EnableTie"));
-	enableTieHotkeyName += " ";
-	enableTieHotkeyName += name;
-	QString disableTieHotkeyName = QT_UTF8(obs_module_text("DisableTie"));
-	disableTieHotkeyName += " ";
-	disableTieHotkeyName += name;
+		obs_hotkey_register_frontend(disableDskHotkeyName.c_str(), disableDskHotkeyDescription.c_str(),
+						      null_hotkey, this);
+	std::string enableTieHotkeyName = "enable_tie_";
+	enableTieHotkeyName += name.toStdString();
+	std::string enableTieHotkeyDescription = obs_module_text("EnableTie");
+	enableTieHotkeyDescription += " ";
+	enableTieHotkeyDescription += name.toStdString();
+	std::string disableTieHotkeyName = "disable_tie_";
+	disableTieHotkeyName += name.toStdString();
+	std::string disableTieHotkeyDescription = obs_module_text("DisableTie");
+	disableTieHotkeyDescription += " ";
+	disableTieHotkeyDescription += name.toStdString();
 
-	tie_hotkey_id = obs_hotkey_pair_register_frontend(QT_TO_UTF8(enableTieHotkeyName), QT_TO_UTF8(enableTieHotkeyName),
-							  QT_TO_UTF8(disableTieHotkeyName), QT_TO_UTF8(disableTieHotkeyName),
+	tie_hotkey_id = obs_hotkey_pair_register_frontend(enableTieHotkeyName.c_str(), enableTieHotkeyDescription.c_str(),
+							  disableTieHotkeyName.c_str(), disableTieHotkeyDescription.c_str(),
 							  enable_tie_hotkey, disable_tie_hotkey, this, this);
 
 	connect(&hideTimer, &QTimer::timeout, [this]() {

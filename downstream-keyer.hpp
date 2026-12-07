@@ -37,11 +37,11 @@ private:
 	obs_source_t *overrideTransition;
 	QListWidget *scenesList;
 	QToolBar *scenesToolbar;
-	uint32_t transitionDuration;
-	uint32_t showTransitionDuration;
-	uint32_t hideTransitionDuration;
-	uint32_t overrideTransitionDuration;
-	uint32_t hideAfter;
+	uint32_t transitionDuration = 0;
+	uint32_t showTransitionDuration = 0;
+	uint32_t hideTransitionDuration = 0;
+	uint32_t overrideTransitionDuration = 0;
+	uint32_t hideAfter = 0;
 	LockedCheckBox *tie;
 	obs_hotkey_id null_hotkey_id;
 	obs_hotkey_pair_id tie_hotkey_id;
